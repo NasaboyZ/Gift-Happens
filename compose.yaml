@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: gift_happens
+      POSTGRES_USER: gift_happens
+      POSTGRES_PASSWORD: ${GIFT_DB_PASSWORD:-gift_happens_dev}
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - gift_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gift_happens -d gift_happens"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+  api:
+    build:
+      context: .
+      dockerfile: src/GiftHappens.Api/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ConnectionStrings__Catalog: Host=db;Database=gift_happens;Username=gift_happens;Password=${GIFT_DB_PASSWORD:-gift_happens_dev}
+    ports:
+      - "127.0.0.1:${GIFT_API_PORT:-5080}:8080"
+
+volumes:
+  gift_data:

@@ -14,6 +14,8 @@ Gift Happens ist ein unabhängiger Geschenkberater für die Schweiz. Die lokale 
 
 Starte die API im Repository-Root. Die lokale Listener-Adresse steht auch in `.env.example`.
 
+Mit `docker compose up --build -d` startest du API und PostgreSQL. Für Hot Reload mit der API auf dem Host kannst du nur die Datenbank starten (`docker compose up -d db`). PostgreSQL hört lokal auf Port 54329.
+
 ```sh
 dotnet restore --locked-mode
 dotnet run --project src/GiftHappens.Api --urls http://127.0.0.1:5080

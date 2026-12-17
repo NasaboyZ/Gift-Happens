@@ -1,0 +1,12 @@
+**
+!global.json
+!Directory.Build.props
+!src/
+!src/GiftHappens.Api/
+!src/GiftHappens.Api/**
+!src/GiftHappens.Domain/
+!src/GiftHappens.Domain/**
+**/bin
+**/obj
+**/.env*
+**/*.user
