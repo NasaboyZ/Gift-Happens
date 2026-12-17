@@ -1,44 +1,87 @@
 # Gift Happens
 
-Gift Happens ist ein unabhängiger Geschenkberater für die Schweiz. Die lokale Vorschau zeigt die Startseite und stellt den Liveness-Endpunkt der API bereit.
+Good gifts. Questionable humour. Honest recommendations.
 
-## Voraussetzungen
+## About
 
-| Werkzeug | Version und Entscheidung |
-| --- | --- |
-| .NET | .NET 10 LTS mit dem lokal geprüften SDK 10.0.400. `global.json` erlaubt neuere Patches desselben SDK-Feature-Bands. |
-| Node.js und pnpm | Node.js 24 LTS (geprüft mit 24.16.0) und pnpm 12.29.0. `src/web/package.json` hält die pnpm-Version fest. |
-| Frontend | Next.js 16.5.3 mit App Router, React 19.3.1 und Tailwind CSS 4.3.3 aus dem stabilen Next.js-Scaffold. Button und Input wurden mit shadcn/ui CLI 4.24.1 und Radix Nova erzeugt. |
+Gift Happens is an independent AI-powered e-commerce
+portfolio and learning project that explores a more
+personal, transparent and entertaining way to discover gifts.
 
-## Lokal starten
+Instead of browsing endless product categories, users
+describe the person they are shopping for, set a budget
+and receive personalised product recommendations with
+a touch of dry Swiss humour.
 
-Starte die API im Repository-Root. Die lokale Listener-Adresse steht auch in `.env.example`.
+Sometimes, the best recommendation is not to buy anything.
 
-Mit `docker compose up --build -d` startest du API und PostgreSQL. Für Hot Reload mit der API auf dem Host kannst du nur die Datenbank starten (`docker compose up -d db`). PostgreSQL hört lokal auf Port 54329.
+## How it works
 
-```sh
-dotnet restore --locked-mode
-dotnet run --project src/GiftHappens.Api --urls http://127.0.0.1:5080
+- Natural language gift discovery
+- Personalised AI-powered recommendations
+- Budget-aware product filtering
+- Transparent price history, where available
+- Honest and humorous purchase advice
+- Personal Wish Bag
+- Direct links to retailer product pages
+
+## Galaxus MCP & Artificial Intelligence
+
+Gift Happens is designed to integrate the official
+[Galaxus MCP Server](https://mcp.galaxus.ch/)
+for product discovery and product information.
+
+Artificial intelligence interprets user requests,
+identifies interests and generates contextual,
+humorous recommendations.
+
+Product information, budget validation and business
+rules are handled by the backend rather than the AI.
+
+The application runs in demo mode by default.
+Live Galaxus integration is subject to authorisation.
+
+## Tech Stack
+
+- C# / ASP.NET Core
+- Entity Framework Core
+- PostgreSQL
+- Next.js / React / TypeScript
+- Tailwind CSS / shadcn/ui
+- Microsoft.Extensions.AI
+- xUnit / Testcontainers
+- Docker
+
+## Getting Started
+
+### Prerequisites
+
+- GitHub CLI
+- Docker & Docker Compose
+
+### Clone the repository
+
+```bash
+gh repo clone NasaboyZ/Gift-Happens
+cd Gift-Happens
 ```
 
-Starte das Frontend in einem zweiten Terminal. Verwende pnpm 12.29.0 direkt oder ersetze `pnpm` durch `corepack pnpm`, falls du Corepack installiert hast.
+### Start the application
 
-```sh
-cd src/web
-pnpm install --frozen-lockfile
-pnpm dev --hostname 127.0.0.1
+```bash
+docker compose up --build
 ```
 
-- Startseite unter <http://127.0.0.1:3000>
-- Liveness unter <http://127.0.0.1:5080/health/live> mit HTTP 200 und `Healthy`
+### Open the application
 
-## Prüfen
+- Frontend: http://localhost:3000
+- Backend: http://localhost:8080
 
-```sh
-dotnet build
-dotnet test --no-build
-cd src/web
-pnpm lint
-pnpm typecheck
-pnpm build
-```
+## Disclaimer
+
+Gift Happens is an independent educational portfolio
+project. It is not affiliated with, endorsed by or
+operated by Digitec Galaxus AG.
+s
+No purchases or payment transactions are processed
+through this application.

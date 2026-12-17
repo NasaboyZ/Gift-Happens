@@ -10,10 +10,9 @@ public sealed class CatalogPersistenceTests(PostgresFixture postgres)
     [Fact]
     public async Task MigrationSeedsTheDemoCatalogOnceAndEnforcesConstraints()
     {
-        var options = new DbContextOptionsBuilder<GiftDbContext>()
-            .UseNpgsql(postgres.ConnectionString)
-            .Options;
-        await using var db = new GiftDbContext(options);
+        var options = new DbContextOptionsBuilder<GiftDbContext>();
+        GiftDbContext.Configure(options, postgres.ConnectionString);
+        await using var db = new GiftDbContext(options.Options);
 
         await db.Database.MigrateAsync();
         var initialCount = await db.Products.CountAsync();

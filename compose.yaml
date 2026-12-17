@@ -24,6 +24,7 @@ services:
         condition: service_healthy
     environment:
       ConnectionStrings__Catalog: Host=db;Database=gift_happens;Username=gift_happens;Password=${GIFT_DB_PASSWORD:-gift_happens_dev}
+      Catalog__InitializeOnStartup: "true"
     ports:
       - "127.0.0.1:${GIFT_API_PORT:-5080}:8080"
 
