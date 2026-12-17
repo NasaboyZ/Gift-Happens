@@ -1,6 +1,9 @@
 var builder = WebApplication.CreateBuilder(args);
-var app = builder.Build();
+builder.Services.AddHealthChecks();
 
-app.MapGet("/", () => "Hello World!");
+var app = builder.Build();
+app.MapHealthChecks("/health/live");
 
 app.Run();
+
+public partial class Program { }
