@@ -35,9 +35,9 @@ export function SiteHeader() {
 export function SiteFooter() {
   return (
     <footer className="mt-auto border-t border-border text-xs/4 text-muted-foreground">
-      <div className="mx-auto flex min-h-10 max-w-[1440px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2 sm:px-8 lg:px-10">
+      <div className="mx-auto flex min-h-[41px] max-w-[1440px] flex-wrap items-center justify-between gap-x-5 gap-y-2 px-5 py-2 sm:px-8 lg:px-10">
         <p>Unabhängiges Portfolio-Projekt · Produktdaten im Entwurf sind fiktiv.</p>
-        <p>Datenschutz <span className="mx-1.5">·</span> Impressum</p>
+        <p className="whitespace-pre">{"Datenschutz    ·    Impressum"}</p>
       </div>
     </footer>
   );

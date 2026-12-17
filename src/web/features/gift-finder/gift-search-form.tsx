@@ -193,7 +193,7 @@ export function GiftSearchForm() {
         ))}
       </div>
 
-      <Button type="submit" className="mt-[26px] h-[54px] w-full gap-3 text-[15px]/5">
+      <Button type="submit" className="mt-[26px] h-[54px] w-full gap-3 border-0 text-[15px]/5">
         Geschenke finden <span aria-hidden="true">→</span>
       </Button>
       <p className="text-[13px]/[17px] text-muted-foreground">
