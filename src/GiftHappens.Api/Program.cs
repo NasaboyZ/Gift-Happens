@@ -1,4 +1,6 @@
 using GiftHappens.Api.Features.Catalog;
+using GiftHappens.Api.Features.Recommendations;
+using GiftHappens.Api.Infrastructure.AI;
 using GiftHappens.Api.Infrastructure.Catalog;
 using GiftHappens.Api.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -22,11 +24,19 @@ builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = 
 builder.Services.AddDbContext<GiftDbContext>(options =>
     GiftDbContext.Configure(options, builder.Configuration.GetConnectionString("Catalog")));
 builder.Services.AddScoped<ICatalogProvider, DemoCatalogProvider>();
+builder.Services.AddOptions<GiftAiOptions>().BindConfiguration("AI")
+    .Validate(options => options.IntentTimeoutMilliseconds is >= 1 and <= 12_000, "Set an intent timeout between 1 and 12000 ms.")
+    .ValidateOnStart();
+builder.Services.AddSingleton<IGiftAi, FakeGiftAi>();
+builder.Services.AddScoped<GiftIntentExtractor>();
+builder.Services.AddScoped<GiftRecommendationService>();
 
 var app = builder.Build();
 if (!string.Equals(app.Configuration["Catalog:Mode"] ?? "Demo", "Demo", StringComparison.OrdinalIgnoreCase) ||
     app.Configuration.GetValue<bool>("Catalog:Galaxus:Enabled"))
     throw new InvalidOperationException("Live catalogue access requires an approved Galaxus adapter.");
+if (!string.Equals(app.Configuration["AI:Mode"] ?? "Fake", "Fake", StringComparison.OrdinalIgnoreCase))
+    throw new InvalidOperationException("Live AI requires an approved provider and opt-in configuration.");
 
 if (app.Configuration.GetValue<bool>("Catalog:InitializeOnStartup"))
 {
@@ -43,6 +53,7 @@ app.MapHealthChecks("/health/live", new HealthCheckOptions { Predicate = _ => fa
 app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = check => check.Tags.Contains("ready") });
 app.MapOpenApi();
 app.MapProducts();
+app.MapRecommendations();
 
 app.Run();
 

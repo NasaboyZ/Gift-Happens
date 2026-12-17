@@ -16,6 +16,7 @@ public sealed record CatalogSearch(IReadOnlyList<string> Terms, string? Category
 
 public interface ICatalogProvider
 {
+    bool IsDemo { get; }
     CatalogCapabilities Capabilities { get; }
     Task<IReadOnlyList<ProductCandidate>> SearchAsync(CatalogSearch search, int limit, CancellationToken ct);
     Task<ProductCandidate?> GetProductAsync(ProductKey key, CancellationToken ct);

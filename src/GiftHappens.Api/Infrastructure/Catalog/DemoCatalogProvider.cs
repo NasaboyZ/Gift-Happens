@@ -8,6 +8,7 @@ namespace GiftHappens.Api.Infrastructure.Catalog;
 
 internal sealed class DemoCatalogProvider(GiftDbContext db) : ICatalogProvider
 {
+    public bool IsDemo => true;
     public CatalogCapabilities Capabilities => CatalogCapabilities.ProductLookup | CatalogCapabilities.Persistence;
 
     public Task<IReadOnlyList<ProductCandidate>> SearchAsync(CatalogSearch search, int limit, CancellationToken ct)

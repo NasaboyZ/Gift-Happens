@@ -75,7 +75,37 @@ docker compose up --build
 ### Open the application
 
 - Frontend: http://localhost:3000
-- Backend: http://localhost:8080
+- Backend: http://127.0.0.1:5080
+
+### Run and test the demo backend
+
+Compose starts ASP.NET Core and PostgreSQL. The API applies the local demo migration and seeds fictional products on startup. Set `GIFT_API_PORT` when port 5080 is occupied. Check readiness at `/health/ready` and the API contract at `/openapi/v1.json`.
+
+```bash
+curl 'http://127.0.0.1:5080/api/v1/products/demo:espresso-01'
+curl -H 'Content-Type: application/json' \
+  --data '{"query":"Mein Vater mag Kaffee. Keine Socken.","maxBudgetRappen":8000}' \
+  http://127.0.0.1:5080/api/v1/recommendations
+```
+
+To run ASP.NET Core on the host, start only PostgreSQL and configure the local demo connection.
+
+```bash
+docker compose up -d db
+export ConnectionStrings__Catalog='Host=127.0.0.1;Port=54329;Database=gift_happens;Username=gift_happens;Password=gift_happens_dev'
+export Catalog__InitializeOnStartup=true
+dotnet run --project src/GiftHappens.Api --urls http://127.0.0.1:5080
+```
+
+The recommendation API uses the built-in Fake AI. A budget extracted from text is returned as a suggestion. The optional `maxBudgetRappen` request field sets the strict CHF cap. `AI__IntentTimeoutMilliseconds` configures the intent timeout. Live Galaxus and live AI modes require an approved integration.
+
+Run tests with the .NET 10 SDK pinned in `global.json` and Docker running for the PostgreSQL integration tests.
+
+```bash
+dotnet restore --locked-mode
+dotnet build --no-restore
+dotnet test --no-build
+```
 
 ## Disclaimer
 
