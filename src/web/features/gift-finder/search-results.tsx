@@ -48,7 +48,7 @@ function RecommendationCard({ item, showHeadline }: { item: RecommendationItem; 
           />
         </div>
       ) : (
-        <div className={`${imageClass} grid place-items-center bg-muted/45 text-sm text-muted-foreground`}>
+        <div className={`${imageClass} grid place-items-center bg-muted/45 text-sm text-muted-foreground max-sm:aspect-auto max-sm:min-h-20`}>
           Kein Produktbild
         </div>
       )}

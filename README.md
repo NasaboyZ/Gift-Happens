@@ -81,6 +81,8 @@ docker compose up --build
 
 Compose starts ASP.NET Core and PostgreSQL. The API applies the local demo migration and seeds fictional products on startup. Set `GIFT_API_PORT` when port 5080 is occupied. Check readiness at `/health/ready` and the API contract at `/openapi/v1.json`.
 
+Run the frontend separately with `pnpm --dir src/web install --frozen-lockfile` and `pnpm --dir src/web dev`. Next.js forwards `/api/v1/*` to `http://127.0.0.1:5080`. If you changed the API port, match it when starting the frontend, for example `GIFT_API_ORIGIN=http://127.0.0.1:5081 pnpm --dir src/web dev`.
+
 ```bash
 curl 'http://127.0.0.1:5080/api/v1/products/demo:espresso-01'
 curl -H 'Content-Type: application/json' \
